@@ -1,0 +1,348 @@
+---
+title: "Game AI in C++: Minimax, Alpha-Beta Pruning, and Competitive Programming Tips"
+publishedAt: "2026-03-15"
+summary: "Learn time complexity, fast I/O in C++, and how to build an unbeatable Tic-Tac-Toe AI using Minimax and Alpha-Beta pruning."
+readTime: "8 min"
+category: "C++"
+---
+
+---
+
+import { Callout } from "@/components/mdx/Callout";
+
+# Game AI in C++: Minimax and Alpha-Beta Pruning
+
+C++ is one of the most powerful languages for **competitive programming and algorithmic problem solving**.
+
+In this article we will explore:
+
+- Time Complexity for Competitive Programming
+- Fast Input and Output in C++
+- The Minimax Algorithm
+- Alpha-Beta Pruning
+- Building an Unbeatable Tic-Tac-Toe AI
+
+---
+
+# Understanding Time Complexity
+
+Time complexity measures how the runtime of an algorithm grows as the input size increases.
+
+Competitive programmers rely on **Big-O notation** to estimate if their algorithm will pass time limits.
+
+<Callout type="info">
+  In most competitive programming contests, roughly **10⁸ operations per
+  second** is considered safe.
+</Callout>
+
+## Common Complexities
+
+| Complexity | Example       | Typical Limit |
+| ---------- | ------------- | ------------- |
+| O(1)       | array access  | unlimited     |
+| O(log n)   | binary search | 1e18          |
+| O(n)       | linear scan   | 1e7           |
+| O(n log n) | sorting       | 1e6           |
+| O(n²)      | nested loops  | 1e4           |
+
+## Example
+
+```cpp
+// O(n)
+int sum(vector<int>& a) {
+    int s = 0;
+    for(int x : a)
+        s += x;
+    return s;
+}
+```
+
+---
+
+# Fast Input and Output in C++
+
+When working with large inputs, default C++ streams can be slow.
+
+Using these two lines dramatically speeds things up.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin >> n;
+
+    while(n--) {
+        int x;
+        cin >> x;
+        cout << x * 2 << "\n";
+    }
+
+}
+```
+
+<Callout type="tip">
+  Always add these lines in competitive programming when using `cin` and `cout`.
+</Callout>
+
+---
+
+# The Minimax Algorithm
+
+Minimax is a **decision-making algorithm used in game AI**.
+
+It simulates every possible move and chooses the best one assuming the opponent also plays optimally.
+
+---
+
+## Game Tree Visualization
+
+```mermaid
+graph TD
+
+A[Start Position]
+
+A --> B[Player Move 1]
+A --> C[Player Move 2]
+
+B --> D[Opponent Move]
+B --> E[Opponent Move]
+
+C --> F[Opponent Move]
+C --> G[Opponent Move]
+
+D --> H[Win]
+E --> I[Lose]
+F --> J[Draw]
+G --> K[Win]
+```
+
+Each level of the tree represents a **player taking a turn**.
+
+---
+
+# Minimax Implementation
+
+```cpp
+int minimax(bool isMax) {
+
+    if(gameOver())
+        return score();
+
+    if(isMax) {
+
+        int best = -1000;
+
+        for(auto move : moves()) {
+
+            play(move);
+
+            best = max(best, minimax(false));
+
+            undo(move);
+        }
+
+        return best;
+    }
+
+    else {
+
+        int best = 1000;
+
+        for(auto move : moves()) {
+
+            play(move);
+
+            best = min(best, minimax(true));
+
+            undo(move);
+        }
+
+        return best;
+    }
+}
+```
+
+<Callout type="warning">
+  Minimax can explore **thousands or millions of nodes** in larger games.
+</Callout>
+
+---
+
+# Alpha-Beta Pruning
+
+Alpha-Beta pruning improves Minimax by **skipping branches that cannot influence the result**.
+
+---
+
+## Alpha and Beta Explained
+
+| Variable | Meaning                            |
+| -------- | ---------------------------------- |
+| Alpha    | Best score maximizer can guarantee |
+| Beta     | Best score minimizer can guarantee |
+
+When:
+
+```
+beta ≤ alpha
+```
+
+The remaining branch is **ignored**.
+
+---
+
+## Alpha-Beta Visualization
+
+```mermaid
+graph TD
+
+A[Max Node]
+
+A --> B[Min Node]
+A --> C[Min Node]
+
+B --> D[3]
+B --> E[5]
+
+C --> F[6]
+C --> G[X Pruned]
+```
+
+If the algorithm already finds a better option elsewhere, some nodes **never need to be explored**.
+
+---
+
+# Alpha-Beta Implementation
+
+```cpp
+int minimax(int depth, bool isMax, int alpha, int beta) {
+
+    if(gameOver())
+        return score();
+
+    if(isMax) {
+
+        int best = -1000;
+
+        for(auto move : moves()) {
+
+            play(move);
+
+            best = max(best, minimax(depth+1, false, alpha, beta));
+
+            undo(move);
+
+            alpha = max(alpha, best);
+
+            if(beta <= alpha)
+                break;
+        }
+
+        return best;
+    }
+
+    else {
+
+        int best = 1000;
+
+        for(auto move : moves()) {
+
+            play(move);
+
+            best = min(best, minimax(depth+1, true, alpha, beta));
+
+            undo(move);
+
+            beta = min(beta, best);
+
+            if(beta <= alpha)
+                break;
+        }
+
+        return best;
+    }
+}
+```
+
+This optimization can reduce the search space **by more than 50%**.
+
+---
+
+# Building a Tic-Tac-Toe AI
+
+Now we combine everything to build an **unbeatable Tic-Tac-Toe AI**.
+
+The AI checks every possible move and selects the optimal one.
+
+---
+
+## Best Move Function
+
+```cpp
+int bestMove() {
+
+    int bestVal = -1000;
+    int move = -1;
+
+    for(int i = 0; i < 9; i++) {
+
+        if(board[i] == ' ') {
+
+            board[i] = 'X';
+
+            int moveVal = minimax(false);
+
+            board[i] = ' ';
+
+            if(moveVal > bestVal) {
+                bestVal = moveVal;
+                move = i;
+            }
+        }
+    }
+
+    return move;
+}
+```
+
+With Minimax, the AI will **never lose**.
+
+It will either:
+
+- Win the game
+- Or force a draw.
+
+---
+
+# Final Thoughts
+
+Learning these algorithms will improve your skills in:
+
+- Competitive programming
+- Algorithm design
+- Game development
+- Artificial intelligence
+
+<Callout type="success">
+  Minimax and Alpha-Beta pruning are also used in **real chess engines and
+  strategy game AI**.
+</Callout>
+
+---
+
+## Next Steps
+
+If you enjoyed this tutorial, try building:
+
+- Chess AI
+- Connect-4 AI
+- Checkers AI
+- Game tree visualizers
+
+---

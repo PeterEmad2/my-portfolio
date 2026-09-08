@@ -1,0 +1,909 @@
+---
+title: "Building an Unbeatable Tic-Tac-Toe AI in C++ (OOP + Minimax + Alpha-Beta Pruning)"
+publishedAt: "2026-03-15"
+summary: "Step-by-step guide to building a terminal Tic-Tac-Toe game in C++ using Object-Oriented Programming, Minimax, Alpha-Beta pruning, and memoization."
+readTime: "10 min"
+category: "C++"
+---
+
+---
+
+import { Callout } from "@/components/mdx/MDX";
+
+# Building an Unbeatable Tic-Tac-Toe AI in C++
+
+Tic-Tac-Toe is a classic game used to demonstrate **game AI and algorithmic thinking**.
+
+In this project we build a **terminal-based Tic-Tac-Toe game in C++** using:
+
+- Object-Oriented Programming (OOP)
+- Colored terminal UI
+- Multiple AI difficulty levels
+- Minimax algorithm
+- Alpha-Beta pruning
+- Memoization optimization
+
+The result is a **modular and scalable game architecture**.
+
+---
+
+# Project Architecture
+
+The project is structured into **three main classes**:
+
+| Class   | Role                             |
+| ------- | -------------------------------- |
+| `Board` | Stores and manages the board     |
+| `AI`    | Controls AI logic and difficulty |
+| `Game`  | Handles gameplay and players     |
+
+<Callout type="info">
+  Separating responsibilities into classes makes the project easier to extend
+  and maintain.
+</Callout>
+
+---
+
+# Game Board Representation
+
+The board is stored using a **3×3 character array**.
+
+```cpp
+class Board {
+public:
+  char arr[3][3];
+
+  Board() { reset(); }
+
+  void reset() {
+    for(int i=0;i<3;i++)
+      for(int j=0;j<3;j++)
+        arr[i][j] = char(3*i + j + '1');
+  }
+};
+```
+
+This allows each cell to hold:
+
+| Value | Meaning        |
+| ----- | -------------- |
+| `1-9` | empty position |
+| `X`   | player move    |
+| `O`   | opponent move  |
+
+---
+
+# Colored Terminal Interface
+
+The game uses **ANSI escape codes** to color the board.
+
+```cpp
+#define BRIGHT_RED "\033[91m"
+#define BRIGHT_GREEN "\033[92m"
+#define RESET "\033[0m"
+```
+
+Example:
+
+- **X → red**
+- **O → green**
+
+This improves the **visual clarity of the terminal UI**.
+
+---
+
+# Game Tree Concept
+
+Game AI works by exploring **future move possibilities**.
+
+```mermaid
+graph TD
+A[Current Board]
+A --> B[Move 1]
+A --> C[Move 2]
+B --> D[Opponent Move]
+B --> E[Opponent Move]
+C --> F[Opponent Move]
+C --> G[Opponent Move]
+```
+
+Each branch represents a **possible game state**.
+
+---
+
+# AI Difficulty Levels
+
+The game supports **three AI modes**.
+
+| Difficulty | Behavior             |
+| ---------- | -------------------- |
+| Easy       | Random moves         |
+| Medium     | Tactical rule-based  |
+| Hard       | Minimax + Alpha-Beta |
+
+---
+
+# Easy Mode (Random AI)
+
+Easy mode simply picks a random empty position.
+
+```cpp
+vector<pair<int,int>> moves;
+
+for(int i=0;i<3;i++)
+ for(int j=0;j<3;j++)
+   if(board.arr[i][j] != 'X' && board.arr[i][j] != 'O')
+      moves.push_back({i,j});
+```
+
+This creates a **very beginner-friendly AI**.
+
+---
+
+# Medium AI Strategy
+
+Medium difficulty introduces simple tactics:
+
+1. Win if possible
+2. Block opponent win
+3. Create forks
+4. Block forks
+5. Otherwise choose random move
+
+This creates a **balanced AI** that feels natural to play against.
+
+---
+
+# Hard Mode: Minimax Algorithm
+
+Hard mode uses the **Minimax algorithm**.
+
+Minimax evaluates **all possible future game states**.
+
+```cpp
+int minimax(Board &board, bool isMax) {
+
+  int score = board.evaluate();
+
+  if(score == 10) return score;
+  if(score == -10) return score;
+
+  if(!board.isMovesLeft()) return 0;
+
+  if(isMax) {
+    int best = -1000;
+
+    for(each move)
+      best = max(best, minimax(board,false));
+
+    return best;
+  }
+}
+```
+
+The algorithm assumes:
+
+- AI plays optimally
+- Opponent plays optimally
+
+<Callout type="tip">
+  Minimax guarantees the best move but can explore many nodes.
+</Callout>
+
+---
+
+# Alpha-Beta Pruning Optimization
+
+Alpha-Beta pruning **skips unnecessary branches** in the game tree.
+
+```cpp
+if(beta <= alpha)
+  break;
+```
+
+Example:
+
+```mermaid
+graph TD
+A[Max Node]
+A --> B[Min Node]
+A --> C[Min Node]
+B --> D[3]
+B --> E[5]
+C --> F[6]
+C --> G[Pruned]
+```
+
+This significantly reduces computation.
+
+---
+
+# Memoization Optimization
+
+To avoid recalculating board states, the AI stores results in a map.
+
+```cpp
+map<string,int> memo;
+```
+
+Each board state is converted to a unique string:
+
+```cpp
+string boardKey() const {
+  string s;
+  for(int i=0;i<3;i++)
+   for(int j=0;j<3;j++)
+     s.push_back(arr[i][j]);
+  return s;
+}
+```
+
+Benefits:
+
+- faster AI decisions
+- reduced recursion calls
+
+---
+
+# Game Flow
+
+The `Game` class manages:
+
+- player setup
+- difficulty selection
+- move validation
+- scoreboard
+- replay option
+
+Example start menu:
+
+```cpp
+print("1: Play against friend");
+print("2: Play against AI");
+```
+
+---
+
+# Scoreboard System
+
+A map tracks wins for each player.
+
+```cpp
+map<string,int> score;
+```
+
+Example output:
+
+```
+You: 3
+AI: 1
+```
+
+---
+
+# Features of the Project
+
+This project includes:
+
+- OOP design
+- Terminal UI with colors
+- AI difficulty levels
+- Minimax algorithm
+- Alpha-Beta pruning
+- Memoization optimization
+- Scoreboard system
+- Replay functionality
+
+---
+
+# Final Thoughts
+
+Even though Tic-Tac-Toe is simple, it teaches important concepts:
+
+- Game AI
+- Algorithm optimization
+- Decision trees
+- Object-Oriented architecture
+
+<Callout type="success">
+  With Minimax and Alpha-Beta pruning enabled, the AI becomes nearly unbeatable.
+</Callout>
+
+---
+
+# Future Improvements
+
+Possible upgrades:
+
+- Monte Carlo Tree Search
+- GUI version using SFML
+- Web version using WebAssembly
+- Larger board (4×4 or 5×5)
+
+These additions would make the project even stronger for a **portfolio or GitHub project**.
+
+---
+
+# Source Code
+
+If you'd like to explore the full implementation, check the project code:
+
+```cpp
+/*
+███████╗██████╗ ██╗ ██████╗██╗   ██╗    ██████╗ ███████╗████████╗███████╗██████╗
+██╔════╝██╔══██╗██║██╔════╝╚██╗ ██╔╝    ██╔══██╗██╔════╝╚══██╔══╝██╔════╝██╔══██╗
+███████╗██████╔╝██║██║      ╚████╔╝     ██████╔╝█████╗     ██║   █████╗  ██████╔╝
+╚════██║██╔═══╝ ██║██║       ╚██╔╝      ██╔═══╝ ██╔══╝     ██║   ██╔══╝  ██╔══██╗
+███████║██║     ██║╚██████╗   ██║       ██║     ███████╗   ██║   ███████╗██║  ██║
+╚══════╝╚═╝     ╚═╝ ╚═════╝   ╚═╝       ╚═╝     ╚══════╝   ╚═╝   ╚══════╝╚═╝  ╚═╝
+*/
+#include <bits/stdc++.h>
+#include <windows.h>
+using namespace std;
+//------------------------------------------------------------------------------------------
+typedef long long int ll;
+//------------------------------------------------------------------------------------------
+#define FAST_IO ios::sync_with_stdio(0), cin.tie(0), cout.tie(0)
+#define loop(i, first, end) for (ll i = first; i < end; i++)
+#define fpi(first, end) for (ll i = first; i < end; i++)
+#define fpj(first, end) for (ll j = first; j < end; j++)
+#define nl cout << endl;
+#define print(x) cout << x << endl
+#define test(x, y) cout << x << " " << y << endl
+#define sz(x) int(x.size())
+#define BLACK "\033[30m"
+#define RED "\033[31m"
+#define GREEN "\033[32m"
+#define YELLOW "\033[33m"
+#define BLUE "\033[34m"
+#define MAGENTA "\033[35m"
+#define CYAN "\033[36m"
+#define WHITE "\033[37m"
+#define RESET "\033[0m"
+#define BRIGHT_BLACK "\033[90m"
+#define BRIGHT_RED "\033[91m"
+#define BRIGHT_GREEN "\033[92m"
+#define BRIGHT_YELLOW "\033[93m"
+#define BRIGHT_BLUE "\033[94m"
+#define BRIGHT_MAGENTA "\033[95m"
+#define BRIGHT_CYAN "\033[96m"
+#define BRIGHT_WHITE "\033[97m"
+#define BG_BLACK "\033[40m"
+#define BG_RED "\033[41m"
+#define BG_GREEN "\033[42m"
+#define BG_YELLOW "\033[43m"
+#define BG_BLUE "\033[44m"
+#define BG_MAGENTA "\033[45m"
+#define BG_CYAN "\033[46m"
+#define BG_WHITE "\033[47m"
+#define BOLD "\033[1m"
+#define UNDERLINE "\033[4m"
+#define REVERSED "\033[7m"
+
+//----------------------------------------------------------------------------//
+//                             OOP Tic-Tac-Toe
+//----------------------------------------------------------------------------//
+
+class Board
+{
+public:
+  char arr[3][3];
+
+  Board() { reset(); }
+
+  void reset()
+  {
+    fpi(0, 3) fpj(0, 3) arr[i][j] = char(3 * i + j + '1');
+  }
+
+  void print_arr() const
+  {
+    system("cls");
+    cout << "\t" << BG_YELLOW << "++===++===++===++" << RESET << endl;
+    fpi(0, 3)
+    {
+      cout << "\t" << BG_YELLOW << "||";
+      fpj(0, 3)
+      {
+        cout << " ";
+        if (arr[i][j] == 'X')
+          cout << BRIGHT_RED << BOLD << "X" << RESET;
+        else if (arr[i][j] == 'O')
+          cout << BRIGHT_GREEN << BOLD << "O" << RESET;
+        else
+          cout << arr[i][j];
+        cout << BG_YELLOW << " ||";
+      }
+      print(RESET);
+      cout << "\t" << BG_YELLOW << "++===++===++===++" << RESET << endl;
+    }
+  }
+
+  char check_winner() const
+  {
+    fpi(0, 3)
+    {
+      if (arr[i][0] == arr[i][1] and arr[i][1] == arr[i][2])
+        return arr[i][0];
+    }
+    fpj(0, 3)
+    {
+      if (arr[0][j] == arr[1][j] and arr[1][j] == arr[2][j])
+        return arr[0][j];
+    }
+    if (arr[0][0] == arr[1][1] and arr[1][1] == arr[2][2])
+      return arr[0][0];
+    if (arr[0][2] == arr[1][1] and arr[1][1] == arr[2][0])
+      return arr[0][2];
+
+    return '0';
+  }
+
+  bool isMovesLeft() const
+  {
+    fpi(0, 3)
+        fpj(0, 3) if (arr[i][j] != 'X' and arr[i][j] != 'O') return true;
+    return false;
+  }
+
+  int evaluate() const
+  {
+    fpi(0, 3)
+    {
+      if (arr[i][0] == arr[i][1] and arr[i][1] == arr[i][2])
+      {
+        if (arr[i][0] == 'X')
+          return +10;
+        else if (arr[i][0] == 'O')
+          return -10;
+      }
+    }
+    fpj(0, 3)
+    {
+      if (arr[0][j] == arr[1][j] and arr[1][j] == arr[2][j])
+      {
+        if (arr[0][j] == 'X')
+          return +10;
+        else if (arr[0][j] == 'O')
+          return -10;
+      }
+    }
+    if (arr[0][0] == arr[1][1] and arr[1][1] == arr[2][2])
+    {
+      if (arr[0][0] == 'X')
+        return +10;
+      else if (arr[0][0] == 'O')
+        return -10;
+    }
+    if (arr[0][2] == arr[1][1] and arr[1][1] == arr[2][0])
+    {
+      if (arr[0][2] == 'X')
+        return +10;
+      else if (arr[0][2] == 'O')
+        return -10;
+    }
+    return 0;
+  }
+
+  string boardKey() const
+  {
+    string s;
+    loop(i, 0, 3) loop(j, 0, 3) s.push_back(arr[i][j]);
+    return s;
+  }
+};
+
+class AI
+{
+private:
+  // memoization map for minimax keyed by board + turn marker
+  map<string, int> memo;
+
+  // minimax with alpha-beta and depth to prefer faster wins
+  int minimax(Board &board, bool isMax, char ai, char human, int alpha, int beta, int depth = 0)
+  {
+    string key = board.boardKey() + (isMax ? "M" : "H");
+    if (memo.count(key))
+      return memo[key];
+
+    int score = board.evaluate();
+    if (score == 10)
+      return memo[key] = (ai == 'X' ? 100 - depth : -100 + depth);
+    if (score == -10)
+      return memo[key] = (ai == 'O' ? 100 - depth : -100 + depth);
+    if (!board.isMovesLeft())
+      return memo[key] = 0;
+
+    if (isMax)
+    {
+      int best = -1000;
+      loop(i, 0, 3) loop(j, 0, 3) if (board.arr[i][j] != 'X' && board.arr[i][j] != 'O')
+      {
+        char temp = board.arr[i][j];
+        board.arr[i][j] = ai;
+        best = max(best, minimax(board, false, ai, human, alpha, beta, depth + 1));
+        board.arr[i][j] = temp;
+        alpha = max(alpha, best);
+        if (beta <= alpha)
+          return memo[key] = best;
+      }
+      return memo[key] = best;
+    }
+    else
+    {
+      int best = 1000;
+      loop(i, 0, 3) loop(j, 0, 3) if (board.arr[i][j] != 'X' && board.arr[i][j] != 'O')
+      {
+        char temp = board.arr[i][j];
+        board.arr[i][j] = human;
+        best = min(best, minimax(board, true, ai, human, alpha, beta, depth + 1));
+        board.arr[i][j] = temp;
+        beta = min(beta, best);
+        if (beta <= alpha)
+          return memo[key] = best;
+      }
+      return memo[key] = best;
+    }
+  }
+
+  // medium move helpers
+  pair<int, int> mediumMove(Board &board, char ai, char human)
+  {
+    // Win if possible
+    loop(i, 0, 3) loop(j, 0, 3) if (board.arr[i][j] != 'X' && board.arr[i][j] != 'O')
+    {
+      char temp = board.arr[i][j];
+      board.arr[i][j] = ai;
+      if (board.evaluate() == (ai == 'X' ? 10 : -10))
+        return {i, j};
+      board.arr[i][j] = temp;
+    }
+    // Block win
+    loop(i, 0, 3) loop(j, 0, 3) if (board.arr[i][j] != 'X' && board.arr[i][j] != 'O')
+    {
+      char temp = board.arr[i][j];
+      board.arr[i][j] = human;
+      if (board.evaluate() == (human == 'X' ? 10 : -10))
+        return {i, j};
+      board.arr[i][j] = temp;
+    }
+    // Fork
+    loop(i, 0, 3) loop(j, 0, 3) if (board.arr[i][j] != 'X' && board.arr[i][j] != 'O')
+    {
+      char temp = board.arr[i][j];
+      board.arr[i][j] = ai;
+      int forks = 0;
+      loop(x, 0, 3) loop(y, 0, 3) if (board.arr[x][y] != 'X' && board.arr[x][y] != 'O')
+      {
+        char t2 = board.arr[x][y];
+        board.arr[x][y] = ai;
+        if (board.evaluate() == (ai == 'X' ? 10 : -10))
+          forks++;
+        board.arr[x][y] = t2;
+      }
+      board.arr[i][j] = temp;
+      if (forks >= 2)
+        return {i, j};
+    }
+    // Block fork
+    loop(i, 0, 3) loop(j, 0, 3) if (board.arr[i][j] != 'X' && board.arr[i][j] != 'O')
+    {
+      char temp = board.arr[i][j];
+      board.arr[i][j] = human;
+      int forks = 0;
+      loop(x, 0, 3) loop(y, 0, 3) if (board.arr[x][y] != 'X' && board.arr[x][y] != 'O')
+      {
+        char t2 = board.arr[x][y];
+        board.arr[x][y] = human;
+        if (board.evaluate() == (human == 'X' ? 10 : -10))
+          forks++;
+        board.arr[x][y] = t2;
+      }
+      board.arr[i][j] = temp;
+      if (forks >= 2)
+        return {i, j};
+    }
+    // Else random
+    vector<pair<int, int>> moves;
+    loop(i, 0, 3) loop(j, 0, 3) if (board.arr[i][j] != 'X' && board.arr[i][j] != 'O') moves.push_back({i, j});
+    if (!moves.empty())
+      return moves[rand() % moves.size()];
+    return {-1, -1};
+  }
+
+public:
+  AI() { srand(unsigned(time(nullptr))); }
+
+  // difficulty: "1" easy, "2" medium, "3" hard
+  void ai_turn(Board &board, const string &playerChoiceN, const string &difficulty)
+  {
+    this_thread::sleep_for(chrono::milliseconds(600));
+    char ai = (playerChoiceN == "1" ? 'O' : 'X');
+    char human = (playerChoiceN == "1" ? 'X' : 'O');
+
+    memo.clear(); // clear memoization per decision to avoid stale states
+
+    int bestRow = -1, bestCol = -1;
+
+    if (difficulty == "1") // easy random
+    {
+      vector<pair<int, int>> moves;
+      loop(i, 0, 3) loop(j, 0, 3) if (board.arr[i][j] != 'X' && board.arr[i][j] != 'O')
+          moves.push_back({i, j});
+      if (!moves.empty())
+        tie(bestRow, bestCol) = moves[rand() % moves.size()];
+    }
+    else if (difficulty == "2") // medium
+    {
+      tie(bestRow, bestCol) = mediumMove(board, ai, human);
+    }
+    else // hard - minimax
+    {
+      int bestVal = -1000;
+      loop(i, 0, 3) loop(j, 0, 3) if (board.arr[i][j] != 'X' && board.arr[i][j] != 'O')
+      {
+        char temp = board.arr[i][j];
+        board.arr[i][j] = ai;
+        int moveVal = minimax(board, false, ai, human, -1000, 1000);
+        board.arr[i][j] = temp;
+        if (moveVal > bestVal)
+        {
+          bestVal = moveVal;
+          bestRow = i;
+          bestCol = j;
+        }
+      }
+    }
+    if (bestRow != -1 && bestCol != -1)
+      board.arr[bestRow][bestCol] = (playerChoiceN == "1" ? 'O' : 'X');
+
+    board.print_arr();
+  }
+};
+
+class Game
+{
+private:
+  Board board;
+  AI ai;
+  map<string, int> score;
+  string player1, player2;
+  int t; // move counter/limit
+
+  // helper to get single-line input safely
+  string getline_nonempty()
+  {
+    string s;
+    getline(cin, s);
+    return s;
+  }
+
+  void pl2_turn(const string &n)
+  {
+    if (t == 0)
+      return;
+    int a = 1;
+    while (a-- and board.check_winner() == '0')
+    {
+      // Fix: convert char to string when concatenating
+      string mark = string(1, (n == "1" ? 'O' : 'X'));
+      print(player2 + "'s turn. Enter the position to play " + mark + ":");
+      string s = getline_nonempty();
+      if (sz(s) > 1 or (s.empty()) or (s[0] < '1' or s[0] > '9'))
+      {
+        a++;
+        print("Out of range!");
+      }
+      else
+      {
+        char c = s[0];
+        if (board.arr[(c - '1') / 3][(c - '1') % 3] == 'X' or board.arr[(c - '1') / 3][(c - '1') % 3] == 'O')
+        {
+          a++;
+          print("Already taken!");
+        }
+        else
+        {
+          board.arr[(c - '1') / 3][(c - '1') % 3] = (n == "1" ? 'O' : 'X');
+          board.print_arr();
+        }
+      }
+    }
+  }
+
+  // single game run
+  void playRound(const string &mode, const string &difficulty, const string &m, const string &n)
+  {
+    t = 5; // your original value
+    board.reset();
+    if (mode == "2" && m == "2")
+    {
+      board.print_arr();
+      cout << "AI's turn to play " << (n == "1" ? "O" : "X") << ":" << endl;
+      ai.ai_turn(board, n, difficulty);
+      if (board.check_winner() != '0' || !board.isMovesLeft())
+      {
+        if (board.check_winner() != '0')
+        {
+          string winnerName = ((board.check_winner() == (n == "1" ? 'X' : 'O')) ? player1 : player2);
+          score[winnerName]++;
+          test(winnerName, "won!");
+        }
+        else
+        {
+          print("It's a draw!");
+        }
+        displayScoreboardAndReplay();
+        return;
+      }
+    }
+
+    if (m != "2")
+      board.print_arr();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    int movesRemaining = t;
+    while (movesRemaining-- and board.check_winner() == '0' and board.isMovesLeft())
+    {
+      if (mode == "1")
+      {
+        string mark = (n == "1" ? "X" : "O");
+        print(player1 + "'s turn. Enter the position to play " + mark + ":");
+      }
+      else
+      {
+        cout << "Your turn. Enter the position to play " << (n == "1" ? "X" : "O") << ":" << endl;
+      }
+
+      string s = getline_nonempty();
+      if (sz(s) > 1 || s.empty() || s[0] < '1' || s[0] > '9')
+      {
+        movesRemaining++;
+        print("Out of range!");
+      }
+      else
+      {
+        char c = s[0];
+        if (board.arr[(c - '1') / 3][(c - '1') % 3] == 'X' || board.arr[(c - '1') / 3][(c - '1') % 3] == 'O')
+        {
+          movesRemaining++;
+          print("Already taken!");
+        }
+        else
+        {
+          board.arr[(c - '1') / 3][(c - '1') % 3] = (n == "1" ? 'X' : 'O');
+          board.print_arr();
+
+          if (mode == "1")
+          {
+            pl2_turn(n);
+          }
+          else if (board.check_winner() == '0')
+          {
+            cout << "AI's turn to play " << (n == "1" ? "O" : "X") << ":" << endl;
+            ai.ai_turn(board, n, difficulty);
+            if (board.check_winner() != '0')
+            {
+              string winnerName = ((board.check_winner() == (n == "1" ? 'X' : 'O')) ? player1 : player2);
+              score[winnerName]++;
+              test(winnerName, "won!");
+              break;
+            }
+          }
+        }
+      }
+
+      if (board.check_winner() != '0')
+      {
+        string winnerName = ((board.check_winner() == (n == "1" ? 'X' : 'O')) ? player1 : player2);
+        score[winnerName]++;
+        test(winnerName, "won!");
+      }
+    }
+
+    if (board.check_winner() == '0')
+      print("It's a draw!");
+    displayScoreboardAndReplay();
+  }
+
+  void displayScoreboardAndReplay()
+  {
+    print("\nSCOREBOARD:");
+    cout << player1 << ": " << score[player1] << endl;
+    cout << player2 << ": " << score[player2] << endl;
+    string y;
+    do
+    {
+      print("Wanna play again?");
+      print("Y/N?");
+      cin >> y;
+    } while (y != "y" && y != "n" && y != "Y" && y != "N");
+    if (y == "y" || y == "Y")
+    {
+      run(); // start new overall flow (asks modes etc.)
+    }
+    else
+    {
+      SetConsoleOutputCP(CP_UTF8);
+      print("Thanks for playing \u2665");
+      return;
+    }
+  }
+
+public:
+  Game()
+  {
+    srand(unsigned(time(nullptr)));
+    score.clear();
+    player1 = "Player1";
+    player2 = "Player2";
+  }
+
+  void run()
+  {
+    board.reset();
+    t = 5;
+    string a = "", m = "", difficulty = "", n = "";
+    do
+    {
+      print("1: Play against friend");
+      print("2: Play against AI");
+      cin >> a;
+    } while (a != "1" && a != "2");
+
+    if (a == "1")
+    {
+      print("Enter name for Player 1:");
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');
+      getline(cin, player1);
+      do
+      {
+        print("Enter name for Player 2:");
+        getline(cin, player2);
+      } while (player2 == player1);
+    }
+    else
+    {
+      do
+      {
+        print("Choose difficulty:");
+        print("1: Easy");
+        print("2: Medium");
+        print("3: Hard");
+        cin >> difficulty;
+      } while (difficulty != "1" && difficulty != "2" && difficulty != "3");
+      do
+      {
+        print("1: Play first");
+        print("2: Play second");
+        cin >> m;
+      } while (m != "1" && m != "2");
+      player1 = "You";
+      player2 = "AI";
+    }
+    do
+    {
+      print("1: Play as X");
+      print("2: Play as O");
+      cin >> n;
+    } while (n != "1" && n != "2");
+
+    // play configured round
+    playRound(a, difficulty, m, n);
+  }
+};
+
+int32_t main(void)
+{
+  FAST_IO;
+  Game g;
+  g.run();
+  return 0;
+}
+
+```
+
+---
+
+If you enjoyed this article, consider building your own **AI board game project**.
+
+---
