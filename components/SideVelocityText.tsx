@@ -43,7 +43,7 @@ export default function SideVelocityText() {
       <div className="hidden max-[1440px]:block w-full overflow-hidden py-6 bg-[#0f172a]">
         <ScrollVelocityContainer>
           <ScrollVelocityRow baseVelocity={8}>
-            <span className="mx-2.5 text-2xl font-bold italic font-it tracking-[0.3em] text-purple-400/80">
+            <span className="mx-2.5 text-2xl font-bold italic tracking-[0.3em] text-purple-400/80">
               •OPEN TO WORK•
             </span>
             <span className="mx-2.5 text-2xl font-bold italic tracking-[0.3em] text-white/70">

@@ -4,9 +4,10 @@ import { TextGenerateEffect } from "./ui/text-generate-effect";
 import VenomHover from "./ui/VenomHover";
 import { MagicButton } from "./ui/MagicButton";
 import { FaLocationArrow } from "react-icons/fa";
+
 const Hero = () => {
   return (
-    <div className="relative w-full  flex flex-col items-center justify-start pb-20">
+    <div className="relative w-full flex flex-col items-center justify-start pb-20">
       {/* spotlight effects */}
       <div className="absolute inset-0 z-10 pointer-events-none">
         <Spotlight
@@ -40,23 +41,23 @@ const Hero = () => {
 
         <TextGenerateEffect
           className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mt-4"
-          words="Tranforming Concepts into Seamless User Experiences"
+          words="Transforming Concepts into Seamless User Experiences"
         />
 
         <p className="md:tracking-wider mb-4 text-sm md:text-lg lg:text-2xl">
-          Hi, i&apos;m{" "}
+          Hi, I&apos;m{" "}
           <span className="text-blue-100">
-            Peter, a Next.js Developer based in Egypt
+            Peter, a Next.js &amp; AI Developer based in Egypt
           </span>
         </p>
 
-        <a href="/peter-emad-cv.pdf" download>
-          <MagicButton
-            title="Download CV"
-            icon={<FaLocationArrow />}
-            position="right"
-          />
-        </a>
+        <MagicButton
+          href="/peter-emad-cv.pdf"
+          download
+          title="Download CV"
+          icon={<FaLocationArrow />}
+          position="right"
+        />
       </div>
     </div>
   );

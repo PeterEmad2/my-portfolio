@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Heart, Share2, Check } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 
 interface LikeButtonProps {
   slug: string;
@@ -17,7 +17,7 @@ export default function LikeButton({
 }: LikeButtonProps) {
   const [count, setCount] = useState(initialCount);
   const [liked, setLiked] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!compact);
   const [particles, setParticles] = useState(false);
   const [shared, setShared] = useState(false);
 
@@ -25,13 +25,23 @@ export default function LikeButton({
     const hasLiked = localStorage.getItem(`liked:${slug}`) === "true";
     setLiked(hasLiked);
 
+    if (compact) {
+      setLoading(false);
+      return;
+    }
+
     fetch(`/api/likes/${slug}`)
-      .then((res) => res.json())
+      .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then((data) => {
-        setCount(data.count);
+        if (typeof data?.count === "number") {
+          setCount(data.count);
+        }
+        setLoading(false);
+      })
+      .catch(() => {
         setLoading(false);
       });
-  }, [slug]);
+  }, [slug, compact]);
 
   const handleLike = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -41,14 +51,14 @@ export default function LikeButton({
       setLiked(false);
       setCount((prev) => Math.max(0, prev - 1));
       localStorage.removeItem(`liked:${slug}`);
-      await fetch(`/api/likes/${slug}`, { method: "DELETE" });
+      await fetch(`/api/likes/${slug}`, { method: "DELETE" }).catch(() => null);
     } else {
       setLiked(true);
       setCount((prev) => prev + 1);
       setParticles(true);
       setTimeout(() => setParticles(false), 800);
       localStorage.setItem(`liked:${slug}`, "true");
-      await fetch(`/api/likes/${slug}`, { method: "POST" });
+      await fetch(`/api/likes/${slug}`, { method: "POST" }).catch(() => null);
     }
   };
 

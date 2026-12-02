@@ -4,11 +4,6 @@ import "./globals.css";
 import "./code-highlight.css";
 
 import { ThemeProvider } from "next-themes";
-import Loader from "@/components/Loader";
-
-import { MDXProvider } from "@mdx-js/react";
-// import { mdxComponents } from "@/mdx-components";
-// import MDXWrapper from "@/components/MDXWrapper";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,6 +20,21 @@ export const metadata: Metadata = {
   title: "Peter Emad | Portfolio",
   description:
     "Explore Peter Emad's portfolio featuring modern web applications, AI projects, and creative software solutions.",
+  keywords: [
+    "Peter Emad",
+    "Next.js Developer",
+    "React",
+    "TypeScript",
+    "AI Developer",
+    "Computer Vision",
+    "Software Engineer",
+    "Portfolio",
+  ],
+  authors: [{ name: "Peter Emad" }],
+  creator: "Peter Emad",
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: "/peter-griffin.svg",
   },
@@ -59,19 +69,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className="scroll-smooth">
+    <html lang="en" suppressHydrationWarning className="dark scroll-smooth">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="dark"
+          forcedTheme="dark"
           disableTransitionOnChange
         >
-          {/* <MDXWrapper> */}
-            <Loader>{children}</Loader>
-          {/* </MDXWrapper> */}
+          {children}
         </ThemeProvider>
       </body>
     </html>

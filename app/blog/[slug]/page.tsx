@@ -34,9 +34,7 @@ export async function generateMetadata({
     image,
   } = post.metadata;
 
-  const ogImage = image
-    ? `${DATA.url}${image}`
-    : `${DATA.url}/og?title=${title}`;
+  const ogImage = image ? `${DATA.url}${image}` : `${DATA.url}/preview.png`;
 
   return {
     title,
@@ -108,7 +106,7 @@ export default async function Blog({
                 description: post.metadata.summary,
                 image: post.metadata.image
                   ? `${DATA.url}${post.metadata.image}`
-                  : `${DATA.url}/og?title=${post.metadata.title}`,
+                  : `${DATA.url}/preview.png`,
                 url: `${DATA.url}/blog/${post.slug}`,
                 author: {
                   "@type": "Person",

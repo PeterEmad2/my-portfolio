@@ -1,10 +1,10 @@
 "use client";
+import Image from "next/image";
 import { useState } from "react";
 import { IoCopyOutline } from "react-icons/io5";
-import Lottie from "lottie-react";
 import { cn } from "@/lib/utils";
-import animationData from "@/data/confetti.json";
 import { BackgroundGradientAnimation } from "./background-gradient-animation";
+import { ConfettiBurst } from "./ConfettiBurst";
 import { MagicButton } from "./MagicButton";
 import GridGlobe from "./GridGlobe";
 
@@ -27,6 +27,9 @@ export const BentoGrid = ({
   );
 };
 
+const LEFT_TECH_LIST = ["Next.js", "React", "TypeScript"];
+const RIGHT_TECH_LIST = ["Python", "C++", "OpenCV"];
+
 export const BentoGridItem = ({
   className,
   id,
@@ -46,13 +49,10 @@ export const BentoGridItem = ({
   titleClassName?: string;
   spareImg?: string;
 }) => {
-  const leftLists = ["ReactJS", "Express", "Typescript"];
-  const rightLists = ["VueJS", "NuxtJS", "GraphQL"];
-
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
-    const text = "peteremad232oo5@gmail.com";
+    const text = "peteremad132oo5@gmail.com";
     await navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -66,16 +66,18 @@ export const BentoGridItem = ({
       )}
       style={{
         background: "rgb(4,7,29)",
-        backgroundColor:
+        backgroundImage:
           "linear-gradient(90deg, rgba(4,7,29,1) 0%, rgba(12,14,35,1) 100%)",
       }}
     >
-      <div className={`${id === 6 && "flex justify-center"} h-full`}>
-        <div className="w-full h-full absolute">
+      <div className={`${id === 6 ? "flex justify-center" : ""} h-full`}>
+        <div className="w-full h-full absolute inset-0">
           {img && (
-            <img
+            <Image
               src={img}
-              alt={img}
+              alt={typeof title === "string" ? title : "Portfolio highlight"}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 50vw"
               className={cn(imgClassName, "object-cover object-center")}
             />
           )}
@@ -83,13 +85,16 @@ export const BentoGridItem = ({
 
         <div
           className={`absolute right-0 -bottom-5 ${
-            id === 5 && "w-full opacity-80"
+            id === 5 ? "w-full opacity-80" : ""
           }`}
         >
           {spareImg && (
-            <img
+            <Image
               src={spareImg}
-              alt={spareImg}
+              alt=""
+              aria-hidden="true"
+              width={400}
+              height={220}
               className="object-cover object-center w-full h-full"
             />
           )}
@@ -122,9 +127,9 @@ export const BentoGridItem = ({
           {id === 3 && (
             <div className="flex gap-1 lg:gap-5 w-fit absolute right-0 top-1/2 -translate-y-1/2 pr-2">
               <div className="flex flex-col gap-3 md:gap-3 lg:gap-8">
-                {leftLists.map((item, i) => (
+                {LEFT_TECH_LIST.map((item) => (
                   <span
-                    key={i}
+                    key={item}
                     className="lg:py-4 lg:px-3 py-2 px-3 text-xs lg:text-base opacity-50 lg:opacity-100 rounded-lg text-center bg-[#10132E]"
                   >
                     {item}
@@ -134,9 +139,9 @@ export const BentoGridItem = ({
               </div>
               <div className="flex flex-col gap-3 md:gap-3 lg:gap-8">
                 <span className="lg:py-4 lg:px-3 py-4 px-3 rounded-lg text-center bg-[#10132E]" />
-                {rightLists.map((item, i) => (
+                {RIGHT_TECH_LIST.map((item) => (
                   <span
-                    key={i}
+                    key={item}
                     className="lg:py-4 lg:px-3 py-2 px-3 text-xs lg:text-base opacity-50 lg:opacity-100 rounded-lg text-center bg-[#10132E]"
                   >
                     {item}
@@ -149,14 +154,8 @@ export const BentoGridItem = ({
           {/* Copy email */}
           {id === 6 && (
             <div className="mt-5 relative">
-              <div className="absolute -bottom-5 right-0">
-                <Lottie
-                  animationData={animationData}
-                  loop={copied}
-                  autoplay={copied}
-                  rendererSettings={{ preserveAspectRatio: "xMidYMid slice" }}
-                  style={{ height: 200, width: 400 }}
-                />
+              <div className="absolute -bottom-5 right-0 pointer-events-none">
+                <ConfettiBurst active={copied} />
               </div>
               <MagicButton
                 title={copied ? "Email is Copied!" : "Copy my email address"}

@@ -14,7 +14,7 @@ export default function Loading() {
   }, []);
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black text-white z-50">
+    <div className="fixed inset-0 flex items-center justify-center bg-black-100 text-white z-50">
       <div className="text-center">
         <h1 className="text-4xl font-bold tracking-widest animate-pulse">
           PETER EMAD

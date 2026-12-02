@@ -1,16 +1,8 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import {
-  motion,
-  AnimatePresence,
-  useScroll,
-  useMotionValueEvent,
-} from "framer-motion";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
-// import { isLowPerformanceDevice } from "@/lib/mobileOptimizations";
-// import { FloatingDock } from "@/components/ui/floating-dock";
 import {
   IconBrandGithub,
   IconBrandLinkedin,
@@ -20,40 +12,33 @@ import {
   IconUser,
   IconArticle,
 } from "@tabler/icons-react";
-import { isLowPerformanceDevice } from "@/lib/mobileOptimizations";
 import { FloatingDock } from "./ui/floating-dock";
 
-// Navigation configuration
 const NAVIGATION_CONFIG = {
   home: {
     mobile: [
       { name: "Home", link: "#", icon: <IconHome className="h-5 w-5" /> },
       { name: "About", link: "#about", icon: <IconUser className="h-5 w-5" /> },
-
       {
         name: "Projects",
         link: "#projects",
         icon: <IconBriefcase className="h-5 w-5" />,
       },
-
       {
         name: "Contact",
         link: "#contact",
         icon: <IconMessageCircle className="h-5 w-5" />,
       },
-
       {
         name: "Blog",
         link: "/blog",
         icon: <IconArticle className="h-5 w-5 text-purple-500" />,
       },
-
       {
         name: "GitHub",
         link: "https://github.com/PeterEmad2",
         icon: <IconBrandGithub className="h-5 w-5" />,
       },
-
       {
         name: "LinkedIn",
         link: "https://www.linkedin.com/in/peter-emad-azmy/",
@@ -160,7 +145,6 @@ const NAVIGATION_CONFIG = {
   },
 };
 
-// Mobile Navigation Component
 const MobileNav = ({ navItems }: { navItems: any[] }) => {
   const [open, setOpen] = useState(false);
 
@@ -171,7 +155,6 @@ const MobileNav = ({ navItems }: { navItems: any[] }) => {
     } else if (navItem.link.startsWith("#")) {
       e.preventDefault();
       const element = document.querySelector(navItem.link) as HTMLElement;
-
       if (element) {
         const offset = element.offsetTop - 80;
         window.scrollTo({
@@ -181,7 +164,7 @@ const MobileNav = ({ navItems }: { navItems: any[] }) => {
       }
     } else if (navItem.link.startsWith("http")) {
       e.preventDefault();
-      window.open(navItem.link, "_blank");
+      window.open(navItem.link, "_blank", "noopener,noreferrer");
     }
 
     setOpen(false);
@@ -189,11 +172,12 @@ const MobileNav = ({ navItems }: { navItems: any[] }) => {
 
   return (
     <>
-      {/* Hamburger button */}
       {!open && (
         <button
+          type="button"
           onClick={() => setOpen(true)}
-          className="fixed right-5 top-1/2 -translate-y-1/2 z-9999 p-3 rounded-full bg-black/70 backdrop-blur-md border border-white/10"
+          aria-label="Open navigation menu"
+          className="fixed right-5 top-1/2 -translate-y-1/2 z-9999 p-3 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-white"
         >
           ☰
         </button>
@@ -208,9 +192,10 @@ const MobileNav = ({ navItems }: { navItems: any[] }) => {
             transition={{ duration: 0.25 }}
             className="fixed right-4 top-1/2 -translate-y-1/2 z-9999 flex flex-col items-center gap-4 p-3 rounded-2xl bg-black/80 backdrop-blur-xl border border-white/10 shadow-xl"
           >
-            {/* Close button */}
             <button
+              type="button"
               onClick={() => setOpen(false)}
+              aria-label="Close navigation menu"
               className="text-white text-xl mb-2"
             >
               ✕
@@ -220,6 +205,8 @@ const MobileNav = ({ navItems }: { navItems: any[] }) => {
               <Link
                 key={idx}
                 href={navItem.link}
+                aria-label={navItem.name}
+                title={navItem.name}
                 onClick={(e) => handleClick(navItem, e)}
                 className="w-10 h-10 flex items-center justify-center rounded-full bg-neutral-900 hover:bg-neutral-700 text-white transition"
               >
@@ -233,7 +220,6 @@ const MobileNav = ({ navItems }: { navItems: any[] }) => {
   );
 };
 
-// Desktop Dock Component
 const DesktopDock = ({ navItems }: { navItems: any[] }) => {
   const handleClick = (href: string, e: React.MouseEvent) => {
     if (typeof window === "undefined" || typeof document === "undefined") {
@@ -253,7 +239,7 @@ const DesktopDock = ({ navItems }: { navItems: any[] }) => {
       }
     } else if (href.startsWith("http")) {
       e.preventDefault();
-      window.open(href, "_blank");
+      window.open(href, "_blank", "noopener,noreferrer");
     }
   };
 
@@ -270,43 +256,25 @@ const DesktopDock = ({ navItems }: { navItems: any[] }) => {
   );
 };
 
-// Main Navigation Component
 export const Navigation = ({
   variant = "home",
-  className,
 }: {
   variant?: "home" | "blog";
   className?: string;
 }) => {
-  const [isClient, setIsClient] = useState(false);
-  const [isMobileDevice, setIsMobileDevice] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-    const checkIsMobile = () => window.innerWidth < 768;
-    setIsMobileDevice(checkIsMobile());
-
-    const handleResize = () => {
-      setIsMobileDevice(checkIsMobile());
-    };
-
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  if (!isClient) {
-    return null;
-  }
-
   const config = NAVIGATION_CONFIG[variant];
 
-  if (isMobileDevice) {
-    return <MobileNav navItems={config.mobile} />;
-  }
-
-  return <DesktopDock navItems={config.desktop} />;
+  return (
+    <>
+      <div className="md:hidden">
+        <MobileNav navItems={config.mobile} />
+      </div>
+      <div className="hidden md:block">
+        <DesktopDock navItems={config.desktop} />
+      </div>
+    </>
+  );
 };
 
-// Export for backward compatibility
 export const HomePageNavigation = () => <Navigation variant="home" />;
 export const BlogResponsiveNavigation = () => <Navigation variant="blog" />;

@@ -1,6 +1,6 @@
 "use client";
 import { Fragment, useState } from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { Clock, Heart } from "lucide-react";
 import Link from "next/link";
 import BlurFade from "./blur-fade";
@@ -34,7 +34,7 @@ export const PostCard = ({
       : [];
 
   return (
-    <Link href={`blog/${slug}`} className="block">
+    <Link href={`/blog/${slug}`} className="block">
       <BlurFade delay={0.04}>
         <motion.div
           className="max-w-4xl"
@@ -64,6 +64,12 @@ export const PostCard = ({
 
               <h2 className="text-2xl font-semibold">{title}</h2>
 
+              {/* Mobile: always show summary */}
+              <p className="block md:hidden text-muted-foreground text-sm leading-relaxed">
+                {description}
+              </p>
+
+              {/* Desktop: smooth hover expand */}
               <motion.div
                 initial={{ opacity: 0, height: 0 }}
                 animate={{
@@ -71,7 +77,7 @@ export const PostCard = ({
                   height: isHovered ? "auto" : 0,
                 }}
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                className="overflow-hidden text-muted-foreground text-sm leading-relaxed"
+                className="hidden md:block overflow-hidden text-muted-foreground text-sm leading-relaxed"
               >
                 {description}
               </motion.div>

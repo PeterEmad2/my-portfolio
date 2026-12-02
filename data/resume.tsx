@@ -33,7 +33,7 @@ export const DATA = {
   ],
 
   contact: {
-    email: "peteremad232oo5@gmail.com",
+    email: "peteremad132oo5@gmail.com",
     social: {
       GitHub: {
         name: "GitHub",
@@ -51,7 +51,7 @@ export const DATA = {
 
       email: {
         name: "Send Email",
-        url: "mailto:peteremad232oo5@gmail.com",
+        url: "mailto:peteremad132oo5@gmail.com",
         icon: Icons.email,
         navbar: false,
       },

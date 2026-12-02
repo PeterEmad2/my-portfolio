@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { FaLocationArrow } from "react-icons/fa6";
 import { projects } from "@/data";
 import { PinContainer } from "./ui/3d-pin";
@@ -25,23 +26,29 @@ const RecentProjects = () => {
                   className="relative w-full h-full overflow-hidden rounded-3xl"
                   style={{ backgroundColor: "#13162D" }}
                 >
-                  <img
-                    src="/bg.png"
-                    alt="bgimg"
-                    className="w-full h-full object-cover"
+                  <Image
+                    src="/bg.webp"
+                    alt=""
+                    aria-hidden="true"
+                    fill
+                    sizes="(max-width: 1024px) 90vw, 45vw"
+                    className="object-cover"
                   />
                 </div>
-                <img
+                <Image
                   src={item.img}
-                  alt="cover"
+                  alt={item.title}
+                  width={640}
+                  height={360}
+                  sizes="(max-width: 1024px) 90vw, 45vw"
                   className="z-10 absolute bottom-0 rotate-2 rounded-t-xl shadow-2xl w-[90%] h-full object-cover"
                 />
               </div>
 
               {/* Title */}
-              <h1 className="font-bold text-xl md:text-2xl line-clamp-1">
+              <h2 className="font-bold text-xl md:text-2xl line-clamp-1">
                 {item.title}
-              </h1>
+              </h2>
 
               {/* Description */}
               <p
@@ -60,7 +67,14 @@ const RecentProjects = () => {
                       className="border border-white/20 rounded-full bg-black w-8 h-8 md:w-10 md:h-10 flex justify-center items-center"
                       style={{ transform: `translateX(-${5 * index + 2}px)` }}
                     >
-                      <img src={icon} alt="icon" className="p-2" />
+                      <Image
+                        src={icon}
+                        alt=""
+                        aria-hidden="true"
+                        width={24}
+                        height={24}
+                        className="p-1.5 w-full h-full object-contain"
+                      />
                     </div>
                   ))}
                 </div>

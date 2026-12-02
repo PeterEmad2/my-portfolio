@@ -1,20 +1,21 @@
+import type { NextConfig } from "next";
 import { withSentryConfig } from "@sentry/nextjs";
-import createMDX from "@next/mdx";
 
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  pageExtensions: ["ts", "tsx", "js", "jsx", "md", "mdx"],
+const nextConfig: NextConfig = {
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
+  experimental: {
+    optimizePackageImports: [
+      "lucide-react",
+      "@tabler/icons-react",
+      "react-icons",
+      "three",
+    ],
+  },
 };
 
-const withMDX = createMDX({
-  extension: /\.mdx?$/,
-});
-
-// apply MDX first
-const mdxConfig = withMDX(nextConfig);
-
-// then apply sentry
-export default withSentryConfig(mdxConfig, {
+export default withSentryConfig(nextConfig, {
   org: "peter-ts",
   project: "javascript-nextjs",
 
