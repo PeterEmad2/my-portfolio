@@ -56,7 +56,7 @@ const NAVIGATION_CONFIG = {
 
       {
         name: "LinkedIn",
-        link: "https://www.linkedin.com/in/peter-emad-7375582b7/",
+        link: "https://www.linkedin.com/in/peter-emad-azmy/",
         icon: <IconBrandLinkedin className="h-5 w-5" />,
       },
     ],
@@ -105,7 +105,7 @@ const NAVIGATION_CONFIG = {
         icon: (
           <IconBrandLinkedin className="h-full w-full text-neutral-500 dark:text-neutral-300" />
         ),
-        href: "https://www.linkedin.com/in/peter-emad-7375582b7/",
+        href: "https://www.linkedin.com/in/peter-emad-azmy/",
       },
       {
         id: 7,
@@ -122,7 +122,7 @@ const NAVIGATION_CONFIG = {
       { name: "Home", link: "/", icon: <IconHome className="h-4 w-4" /> },
       {
         name: "LinkedIn",
-        link: "https://www.linkedin.com/in/peter-emad-7375582b7/",
+        link: "https://www.linkedin.com/in/peter-emad-azmy/",
         icon: <IconBrandLinkedin className="h-4 w-4" />,
       },
       {
@@ -146,7 +146,7 @@ const NAVIGATION_CONFIG = {
         icon: (
           <IconBrandLinkedin className="h-full w-full text-neutral-500 dark:text-neutral-300" />
         ),
-        href: "https://www.linkedin.com/in/peter-emad-7375582b7/",
+        href: "https://www.linkedin.com/in/peter-emad-azmy/",
       },
       {
         id: 3,

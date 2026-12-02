@@ -44,7 +44,7 @@ export const DATA = {
 
       LinkedIn: {
         name: "LinkedIn",
-        url: "https://www.linkedin.com/in/peter-emad-7375582b7/",
+        url: "https://www.linkedin.com/in/peter-emad-azmy/",
         icon: Icons.linkedin,
         navbar: true,
       },

@@ -101,6 +101,22 @@ export const projects = [
     iconLists: ["/next.svg", "/tail.svg", "/ts.svg", "/three.svg", "/gsap.svg"],
     link: "https://peteremad2.github.io/Project-1-code/",
   },
+  {
+    id: 5,
+    title: "CarDD",
+    des: "A Car damage detection AI model Web Application.",
+    img: "/pp5.png",
+    iconLists: ["/next.svg", "/tail.svg", "/ts.svg", "/three.svg", "/gsap.svg"],
+    link: "https://cardd-ai.vercel.app/",
+  },
+  {
+    id: 6,
+    title: "EALPR",
+    des: "An Egyptian Automatic License Plate Recognition AI model Web Application.",
+    img: "/pp6.png",
+    iconLists: ["/next.svg", "/tail.svg", "/ts.svg", "/three.svg", "/gsap.svg"],
+    link: "https://smart-parking-system-bay-xi.vercel.app/",
+  },
 ];
 
 export const testimonials = [
@@ -220,6 +236,6 @@ export const socialMedia = [
   {
     id: 3,
     img: "/link.svg",
-    link: "https://www.linkedin.com/in/peter-emad-7375582b7/",
+    link: "https://www.linkedin.com/in/peter-emad-azmy/",
   },
 ];
